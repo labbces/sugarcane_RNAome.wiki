@@ -1,5 +1,5 @@
 ## multi-genotype catalog of sugarcane lncRNAs
-* [Predicting and extracting putatives lncRNAs](https://github.com/felipevzps/sugarcaneRNAome/wiki/Predicting-and-extracting-putatives-lncRNAs)
+* [Predicting and extracting putatives lncRNAs](https://github.com/labbces/sugarcane_RNAome/wiki/Predicting-and-extracting-putatives-lncRNAs)
 
 ## similarity of lncRNAs
 
