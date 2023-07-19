@@ -10,6 +10,8 @@ plncpro build -p plncpro_data/plant_new_fasta/monocot/train/monocot_pct_train.fa
 
 * Having both the `monocot_model` and DIAMONDx results at my disposal, along with the lncRNAs previously identified as non-coding by CPC2 in the [preceding step](https://github.com/labbces/sugarcane_RNAome/wiki/Predicting-putative-lncRNAs-with-CPC2), I ran [this script](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/runPLncPRO/submitPLncPRO_predict.sh) to predict lncRNAs with PLncPRO (which runs `plncpro predict function`).
 
+* Of the `11,178,089` transcripts classified as non-coding by CPC2, PLncPRO classified `8,952,956 (80.09%)` as long non-coding.
+
 ## Extracting PLncPRO non-coding sequences
 * PLncPRO has a script to read a prediction output file and extract sequences of a certain class (mRNA or lncRNA). The user can specify the class and probability cut-off and extract the desired transcript sequences. I wrote [this script](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/runPLncPRO/submitPLncPRO_predtoseq.sh) which runs `plncpro predtoseq` and extract lncRNAs sequences from PLncPRO output file. 
 * Note: use the appropriate parameter to extract predicted lncRNAs: `-l = 0` 
