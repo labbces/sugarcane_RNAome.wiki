@@ -14,5 +14,3 @@ The following results represent the percentage of sequences classified as lncRNA
 ## families/classes of lncrnas
 
 ## co-expression patterns of lncRNAs
-
-## identification of putative CREs in the promoters of co-expressed lncRNAs
