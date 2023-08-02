@@ -12,5 +12,6 @@ The following results represent the percentage of sequences classified as lncRNA
 * [Inference of the pan-ncRNAome](https://github.com/labbces/sugarcane_RNAome/wiki/Inference-of-the-pan%E2%80%90ncRNAome)
 
 ## families/classes of lncrnas
+* [Annotation of ncRNAs families](https://github.com/labbces/sugarcane_RNAome/wiki/Annotation-of-ncRNAs-families)
 
 ## co-expression patterns of lncRNAs
