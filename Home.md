@@ -9,7 +9,7 @@ The following results represent the percentage of sequences classified as lncRNA
 
 ## similarity of lncRNAs
 * [Clustering sequences by identity](https://github.com/labbces/sugarcane_RNAome/wiki/Clustering-sequences-by-identity)
-* [Inference of the pan-ncRNAome](link)
+* [Inference of the pan-ncRNAome](https://github.com/labbces/sugarcane_RNAome/wiki/Inference-of-the-pan%E2%80%90ncRNAome)
 
 ## families/classes of lncrnas
 
