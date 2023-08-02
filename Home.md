@@ -5,7 +5,7 @@
 
 The following results represent the percentage of sequences classified as lncRNAs from the 3 softwares used in identifying putative lncRNAs in sugarcane (described in detail above). The `16,237,098 input sequences` originate from `48 sugarcane transcriptomes` that were assembled and analyzed in a previous project, where we conducted inference and annotation of the [sugarcane pan-transcriptome](https://github.com/labbces/SCPT).
 
-![predicting_lncRNAs_results](https://github.com/labbces/sugarcane_RNAome/blob/main/predicting_lncRNAs_results.PNG)
+![predicting_lncRNAs_results](https://github.com/labbces/sugarcane_RNAome/blob/main/images/predicting_lncRNAs_results.PNG)
 
 ## similarity of lncRNAs
 * [Clustering sequences by identity](https://github.com/labbces/sugarcane_RNAome/wiki/Clustering-sequences-by-identity)
