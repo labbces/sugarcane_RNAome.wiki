@@ -1,7 +1,7 @@
 ## Clustering sequences by identity
-To cluster the `11,178,089` [putative lncRNAs identified previously by CPC2](https://github.com/labbces/sugarcane_RNAome/wiki/Predicting-putative-lncRNAs-with-CPC2), we used [MMseqs2](https://github.com/soedinglab/MMseqs2). MMseqs2's clustering module is highly efficient at grouping similar sequences into clusters and has a faster execution time than other tools, such as CD-HIT.
+To cluster the `8,392,174` [putative lncRNAs identified previously by CPC2, PLncPRO and RNAplonc](https://github.com/labbces/sugarcane_RNAome/wiki/Aggregating-the-consensus-of-putative-ncRNAs-predicted-by-the-3-tools), we used [MMseqs2](https://github.com/soedinglab/MMseqs2). MMseqs2's clustering module is highly efficient at grouping similar sequences into clusters and has a faster execution time than other tools, such as CD-HIT.
 
-To clusterize the `11,178,089` putative lncRNAs with MMseqs2, it was necessary to create a database using the `mmseqs createdb function`. Then, the clustering of the database was executed using the `mmseqs cluster` function, followed by running the `mmseqs createtsv` function to generate a TSV formatted output file from the results.
+To clusterize the `8,392,174` putative lncRNAs with MMseqs2, it was necessary to create a database using the `mmseqs createdb function`. Then, the clustering of the database was executed using the `mmseqs cluster` function, followed by running the `mmseqs createtsv` function to generate a TSV formatted output file from the results.
 
 You can adjust the sequence identity threshold with `--min-seq-id` and the alignment coverage with `-c` and `--cov-mode`, as well as the sensitivity parameter `-s` used for prefiltering and the `--cov-mode` to control the sequence length overlap "coverage."
 
@@ -17,10 +17,15 @@ The `DB_clust.tsv` file follows the following format:
 Q0KJ32	Q0KJ32
 Q0KJ32	C0W539
 Q0KJ32	D6KVP9
+Q0KJ32	D1Y890
 E3HQM9	E3HQM9
 E3HQM9	F0YHT8
 ```
 Each cluster in the file is represented by a consecutive block, with all its members listed line by line. The first column always contains the representative sequence, while the second column contains the cluster members' sequences. For example, the cluster represented by the sequence Q0KJ32 contains four members: C0W539, D6KVP9, and D1Y890. The IDs are parsed from the headers of the input database.
 
 ## Clustering results (preliminary)
-Of the `16,268,762` input sequences, MMseqs2 generated `5,828,157` clusters. This preliminary result represents the clustering of all sequences, not just the lncRNAs identified previously.
+Of the `8,392,174` input sequences, MMseqs2 generated `3,407,188` clusters.
+
+```bash
+cat DB_clust.tsv | cut -f1 | sort -u | wc -l
+```
