@@ -8,22 +8,23 @@ Infernal utilizes `Rfam's CM database` to search for potential ncRNA family memb
 
 I have developed a [Snakemake pipeline](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/runInfernal/Snakefile) to automate the execution of the annotation of ncRNAs with Infernal/Rfam approach. This pipeline requires the `cmscan` tool from Infernal and both `Rfam.cm` and `Rfam.clanin` from the Rfam database. In this preliminary result, the pipeline was used to run Infernal's `cmscan` on all putative ncRNAs identified by CPC2 in each of the 48 transcriptomes.
 
-**Note:** The `Z-score` calculated for the 48 transcriptomes was `17.574263`.
+**Note:** The `Z-score` calculated for the putative ncRNA consensus is `12.423724`.
 ```bash
-# Determine the total database size
-for i in `ls -1 `; do cat $i >> 48_transcriptomes.cpc.ncrnas.fa; done
+#Determine the total database size for the genome you are annotating.
 
-# Run esl-seqstat
-../../../Infernal/bin/esl-seqstat 48_transcriptomes.cpc.ncrnas.fa
+../../../Infernal/bin/esl-seqstat putative_ncRNA_consensus.fa
 
-#Format:              FASTA
-#Alphabet type:       DNA
-#Number of sequences: 11178089
-#Total # residues:    8787131516
-#Smallest:            301
-#Largest:             16294
-#Average length:      786.1
-#Z = 17.574263
+Format:              FASTA
+Alphabet type:       DNA
+Number of sequences: 8392174
+Total # residues:    6211862334
+Smallest:            301
+Largest:             16294
+Average length:      740.2
+
+#cmscan Z score:
+
+(6.211.862.334*2)/1.000.000 = 12.423724
 ```
 
 **Note:** To speed up the execution of Infernal, I split the 48 input files containing the putative ncRNAs identified by CPC2 in each of the 48 transcriptomes into 100 parts (100 parts for each transcriptome) before the execution of the `Snakemake pipeline`. This split was performed using [this fasta-splitter](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/runInfernal/fasta-splitter.pl) by the following code:
