@@ -27,18 +27,19 @@ Average length:      740.2
 (6.211.862.334*2)/1.000.000 = 12.423724
 ```
 
-**Note:** To speed up the execution of Infernal, I split the 48 input files containing the putative ncRNAs identified by CPC2 in each of the 48 transcriptomes into 100 parts (100 parts for each transcriptome) before the execution of the `Snakemake pipeline`. This split was performed using [this fasta-splitter](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/runInfernal/fasta-splitter.pl) by the following code:
+**Note:** To speed up the execution of Infernal, I split the putative ncRNA consensus input file into 1000 parts before the execution of the `Snakemake pipeline`. This split was performed using [this fasta-splitter](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/runInfernal/fasta-splitter.pl) by the following code:
 
 ```bash
-./fasta-splitter.pl --n-parts 100 --out-dir ./../data/ --line-length --nopad $input
+./fasta-splitter.pl --n-parts 1000 --out-dir ./../data/ --line-length --nopad putative_ncRNA_consensus.fa
 ```
+
 **Note:** The Snakefile pipeline also requires the following files: `genotypes.csv` and `parts.csv`. The `genotypes.csv` file contains the names of the genotypes separated by commas, while `parts.csv` contains the quantity of parts into which the genotypes are divided to accelerate the pipeline execution. To generate the `parts.csv` file, use the provided code below:
 
 ```bash
 echo $(seq -s',' 1 1000) > parts.csv
 ```
 
-[This script](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/runInfernal/infernal_brain.sh) was used to run the automated pipeline using Snakemake for the annotation of ncRNAs families with the Infernal/Rfam approach. At the end of this pipeline, the files `cmscan.tblout` and `cmscan.out` were generated for each of the transcriptomes.
+[This script](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/runInfernal/infernal_brain.sh) was used to run the automated pipeline using Snakemake for the annotation of ncRNAs families with the Infernal/Rfam approach. At the end of this pipeline, the files `cmscan.tblout` and `cmscan.out` were generated for each part of the putative ncRNA consensus file.
 
 ## Plotting results
 
