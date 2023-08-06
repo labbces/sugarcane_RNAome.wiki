@@ -57,33 +57,13 @@ We developed a [python script](https://github.com/labbces/sugarcane_RNAome/blob/
 
 **Output format example:**
 
-pan_transcriptome_size:660511 | genes_pan:1027515 | hard_core_transcriptome_size:660511 | genes_hard_core:1027515 | soft_core_transcriptome_size:0 | genes_soft_core:0 | accessory_transcriptome_size:0 | genes_accessory:0 | exclusive_transcriptome_size:5167646 | genes_exclusive:0 | number_genotypes:1 | n_sample:0
--- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | --
-pan_transcriptome_size:220789 | genes_pan:312288 | hard_core_transcriptome_size:220789 | genes_hard_core:312288 | soft_core_transcriptome_size:0 | genes_soft_core:0 | accessory_transcriptome_size:0 | genes_accessory:0 | exclusive_transcriptome_size:5607368 | genes_exclusive:0 | number_genotypes:1 | n_sample:1
-pan_transcriptome_size:159898 | genes_pan:230866 | hard_core_transcriptome_size:159898 | genes_hard_core:230866 | soft_core_transcriptome_size:0 | genes_soft_core:0 | accessory_transcriptome_size:0 | genes_accessory:0 | exclusive_transcriptome_size:5668259 | genes_exclusive:0 | number_genotypes:1 | n_sample:2
-pan_transcriptome_size:179043 | genes_pan:231862 | hard_core_transcriptome_size:179043 | genes_hard_core:231862 | soft_core_transcriptome_size:0 | genes_soft_core:0 | accessory_transcriptome_size:0 | genes_accessory:0 | exclusive_transcriptome_size:5649114 | genes_exclusive:0 | number_genotypes:1 | n_sample:3
-
-## Manually modify the last output file to the required format for plotting the pan-ncRNAome
-
-This manual modification step is being performed to transform the output file generated above into the following format:
-
-**Example:**
-Number Genotypes | Number OGs | Class | Sequences
+Genotypes | Groups | Class | Sequences
 -- | -- | -- | --
-1 | 660511 | pan | 1027515
-1 | 220789 | pan | 312288
-1 | 108 | hard_core | 5415
-1 | 87 | hard_core | 3566
-1 | 363 | soft_core | 12688
-1 | 448 | soft_core | 15358
-1 | 800072 | accessory | 1200508
-1 | 437667 | accessory | 609218
-1 | 5167646 | exclusive | 0
-1 | 5607368| exclusive | 0
-
-This modification is necessary to enable the proper plotting of the pan-ncRNAome. The pipeline is still in a preliminary stage and requires manual adjustments for the proper formatting of the data before being visualized graphically.
-
-This step was executed for generating [this file](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/panRNAome/pan_RNAome.tsv).
+1 | 96872 | pan | 120200
+1 | 0 | accessory | 0
+1 | 0 | soft-core | 0
+1 | 96872 | hard-core | 120200
+1 | 3310316 | exclusive | 0
 
 ## Run the script to plot the pan-ncRNAome 
 
