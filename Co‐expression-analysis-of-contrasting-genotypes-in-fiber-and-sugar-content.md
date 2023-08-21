@@ -65,7 +65,7 @@ The following `directed acyclic graph` (DAG) represents the complete automated p
 
 **merge_quantification_results:** Generates the expression matrix using Salmon quantmerge.
 
-Important: This description document provides an overview of the pipeline. Please refer to the Snakefile and the config.yaml configuration file for complete details on implementation and parameters used in each rule. To run the pipeline, make sure to have a properly configured config.yaml configuration file.
+Important: This description document provides an overview of the pipeline. Please refer to the Snakefile and the config.yaml configuration file for complete details on implementation and parameters used in each rule. To run the pipeline, make sure to have a properly configured [config.yaml](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/runSalmon/config.yaml) configuration file. To utilize my bash script to execute the pipeline, you must ensure that the `config.yaml` file is present in your directory, along with the `$genotype_samples.csv`, (e.g. [Q200_samples.csv](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/runSalmon/Q200_samples.csv) file. This latter file contains the SRA/ERR access identifiers for the raw data associated with each genotype. Notably, the Snakefile inherently identifies the genotype's name by extracting it from the `$genotype_samples.csv` file.
 
 ## Generating the lncRNAs expression matrix for the contrasting genotypes
 
