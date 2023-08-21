@@ -41,7 +41,7 @@ We selected the following 32 genotypes contrasting in fiber and sugar content to
 
 I developed a [Snakemake pipeline](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/runSalmon/Snakefile) to automate the process of generating an RNA-Seq expression matrix from raw RNA-Seq datasets. The Snakemake pipeline was executed with [this bash script](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/runSalmon/Snakefile.sh).
 
-The following `directed acyclic graph` (DAG) represents the complete automated pipeline using Snakemake to obtain the lncRNAs expression matrix for a genotype (e.g. SP80-3280).
+The following `directed acyclic graph` (DAG) represents the complete automated pipeline using Snakemake to obtain the RNA expression matrix for a genotype (e.g. SP80-3280).
 
 ![runSalmon_SnakefileDAG](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/runSalmon/runSalmon_SnakefileDAG.svg)
 
