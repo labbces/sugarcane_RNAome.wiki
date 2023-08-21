@@ -1,4 +1,4 @@
-## multi-genotype catalog of sugarcane lncRNAs
+## Multi-genotype catalog of sugarcane lncRNAs
 * [Predicting putative lncRNAs with CPC2](https://github.com/labbces/sugarcane_RNAome/wiki/Predicting-putative-lncRNAs-with-CPC2)
 * [Predicting putative lncRNAs with PLncPRO](https://github.com/labbces/sugarcane_RNAome/wiki/Predicting-putative-lncRNAs-with-PLncPRO)
 * [Predicting putative lncRNAs with RNAplonc](https://github.com/labbces/sugarcane_RNAome/wiki/Predicting-putative-lncRNAs-with-RNAplonc)
@@ -8,15 +8,16 @@ The following results represent the percentage of sequences classified as lncRNA
 
 ![predicting_lncRNAs_results](https://github.com/labbces/sugarcane_RNAome/blob/main/images/predicting_lncRNAs_results.PNG)
 
-## similarity of lncRNAs
+## Similarity of lncRNAs
 * [Clustering sequences by identity](https://github.com/labbces/sugarcane_RNAome/wiki/Clustering-sequences-by-identity)
 * [Inference of the pan-ncRNAome](https://github.com/labbces/sugarcane_RNAome/wiki/Inference-of-the-pan%E2%80%90ncRNAome)
 
 ![pan_ncRNAome.png](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/panRNAome/pan_ncRNAome.png)
 
-## families/classes of lncrnas
+## Families/classes of lncrnas
 * [Annotation of ncRNAs families](https://github.com/labbces/sugarcane_RNAome/wiki/Annotation-of-ncRNAs-families)
 
 ![infernal_cpclncrnas_families_48_normalized_annotation.png](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/runInfernal/plotGraph/infernal_cpclncrnas_families_48_normalized_annotation.png)
 
-## co-expression patterns of lncRNAs
+## Co-expression patterns of lncRNAs
+* [Co‐expression analysis of contrasting genotypes in fiber and sugar content](https://github.com/labbces/sugarcane_RNAome/wiki/Co%E2%80%90expression-analysis-of-contrasting-genotypes-in-fiber-and-sugar-content)
