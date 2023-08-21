@@ -4,7 +4,7 @@ We selected the following 32 genotypes contrasting in fiber and sugar content to
 
 | Paper                | PMID     | Genotype    | SRA Accession                                  |
 |----------------------|----------|-------------|-----------------------------------------------|
-| Hoang et al. 2017   | 28532419 | Q200        | SRR5258946,SRR5258947,SRR5258986,SRR5258987   |
+| Hoang et al. 2017   | [28532419](https://pubmed.ncbi.nlm.nih.gov/28532419/) | Q200        | SRR5258946,SRR5258947,SRR5258986,SRR5258987   |
 |                      |          | Q241        | SRR5258948,SRR5258949,SRR5258988,SRR5258989   |
 |                      |          | QA96-1749   | SRR5258950,SRR5258951,SRR5258990,SRR5258991   |
 |                      |          | QS99-2014   | SRR5258952,SRR5258953,SRR5258992,SRR5258993   |
@@ -24,7 +24,7 @@ We selected the following 32 genotypes contrasting in fiber and sugar content to
 |                      |          | KQB07-23863 | SRR5258980,SRR5258981,SRR5259020,SRR5259021   |
 |                      |          | QN05-803   | SRR5258982,SRR5258983,SRR5259022,SRR5259023   |
 |                      |          | QC02-402   | SRR5258984,SRR5258985,SRR5259024,SRR5259025   |
-| Correr et al. 2020   | 32993494 | Criolla Rayada | ERR4165208,ERR4165232                       |
+| Correr et al. 2020   | [32993494](https://pubmed.ncbi.nlm.nih.gov/32993494/) | Criolla Rayada | ERR4165208,ERR4165232                       |
 |                      |          | White Transparent | ERR4165201,ERR4165202,ERR4165203,ERR4165225,ERR4165226,ERR4165227 |
 |                      |          | RB72454    | ERR4165198,ERR4165199,ERR4165200,ERR4165222,ERR4165223,ERR4165224 |
 |                      |          | RB855156   | ERR4165197,ERR4165221                        |
