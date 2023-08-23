@@ -44,16 +44,16 @@ This step is necessary to avoid including duplicate information regarding the cl
 cut -f1-49 DB_clust_groups.tsv >> DB_clust_groups_withoutLastColumn.tsv
 ```
 
-## Run the script to extract pan-ncRNAome classes (pan, core, hard-core, accessory and exclusive)
+## Calculate pan-ncRNAome classes (pan-, accessory-, soft-core-, hard-core and exclusive-ncRNAome's)
 
-We developed a [python script](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/panRNAome/extract_pan_transcriptome_data.py) that categorizes each cluster into the following classes: 
+We developed a [python script](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/panRNAome/extractPanTranscriptomeGroups.py) that categorizes each cluster into the following classes: 
 * Pan (sum of total classes)
 * Hard-core (clusters with 100% of genotypes present)
 * Soft-core (clusters with 90% of genotypes present)
 * Exclusive (clusters with only one genotype present)
 * Accessory (clusters with more than one genotype up to 90% of genotypes present)
 
-[This bash script](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/panRNAome/run_extract_pan.sh) was used to run the script to extract the pan-ncRNAome classes from the above reformatted similarity matrix, generating [this file](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/panRNAome/Pan-Transcriptome_Size.DB_clust_groups_withoutLastColumn.tsv).
+[This bash script](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/panRNAome/submit_extractPanTranscriptomeGroups.sh) was used to run the script to calculate the pan-ncRNAome classes from the above reformatted similarity matrix, generating [this file](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/panRNAome/Pan-Transcriptome_Size.DB_clust_groups_withoutLastColumn.tsv).
 
 **Output format example:**
 
