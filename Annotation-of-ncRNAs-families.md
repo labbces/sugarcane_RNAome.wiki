@@ -27,13 +27,13 @@ Average length:      740.2
 (6.211.862.334*2)/1.000.000 = 12.423724
 ```
 
-**Note:** To speed up the execution of Infernal, I split the putative ncRNA consensus input file into 1000 parts before the execution of the `Snakemake pipeline`. This split was performed using [this fasta-splitter](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/runInfernal/fasta-splitter.pl) by the following code:
+**Note:** To speed up the execution of Infernal, I splitted the putative ncRNA consensus input file into 1000 parts before the execution of the `Snakemake pipeline`. This split was performed using [this fasta-splitter](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/runInfernal/fasta-splitter.pl) by the following code:
 
 ```bash
 ./fasta-splitter.pl --n-parts 1000 --out-dir ./../data/ --line-length --nopad putative_ncRNA_consensus.fa
 ```
 
-**Note:** The Snakefile pipeline also requires the following files: `genotypes.csv` and `parts.csv`. The `genotypes.csv` file contains the names of the genotypes separated by commas, while `parts.csv` contains the quantity of parts into which the genotypes are divided to accelerate the pipeline execution. To generate the `parts.csv` file, use the provided code below:
+**Note:** The Snakefile pipeline also requires the following files: `genotypes.csv` and `parts.csv`. The `genotypes.csv` file contains the names of the genotypes separated by commas, in this case, `genotype=putative_ncRNA_consensus`, while `parts.csv` contains the quantity of parts into which the genotypes are divided to accelerate the pipeline execution (1-1000). To generate the `parts.csv` file, use the provided code below:
 
 ```bash
 echo $(seq -s',' 1 1000) > parts.csv
@@ -47,15 +47,20 @@ I have developed [this Python script](https://github.com/labbces/sugarcane_RNAom
 
 ```bash
 # Concatenate all parts identified by Rfam
-for i in `cat samples_batch.txt`; do cat $i/*tblout >> ${i}.complete.rfam.cmscan ;done
+for i in `ls -1 *.tblout`; do cat $i >> putative_ncRNA_consensus.complete.cmscan.tblout; done
 
-for i in `cat samples_batch.txt`; do cat ${i}.complete.rfam.cmscan | grep -v "#" | awk 'NR{printf "%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n" ,$1,$2,$3,$4,$6,$10,$11,$12,$18,$20}' >> ${i}.mod; done
+# Converting into a readable format
+cat putative_ncRNA_consensus.complete.cmscan.tblout | grep -v "#" | awk 'NR{printf "%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n" ,$1,$2,$3,$4,$6,$10,$11,$12,$18,$20}' >> putative_ncRNA_consensus.complete.formated.cmscan.tblout
 
-# Generate file to plot graph of ncRNAs
-for i in `cat samples_batch.txt`; do countRfamClass.py ${i}.mod >> ${i}.RfamClassesCount; done
+# Extracting results for each genotype
+#OBS: "samples_batch.txt" is a file with the names of all 48 genotypes, one per line
+for i in `cat samples_batch.txt`;do grep $i putative_ncRNA_consensus.complete.formated.cmscan.tblout >> ${i}.complete.rfam.cmscan.tblout; done
+
+# Generate file to plot graph of ncRNAs (running countRfamClass.py)
+for i in `cat samples_batch.txt`; do ./countRfamClass.py ${i}.complete.rfam.cmscan.tblout >> ${i}.RfamClassesCount; done
 
 # Add suffix to input file to plot graph
-echo genotype,snoRNA,tRNA,miRNA,intron groups (I and II),spliceosomal RNA,TPP,enod40 >> heatmap_infernal_48_rfam_cpcncrnas.csv
+echo "genotype,snoRNA,tRNA,miRNA,intron groups (I and II),spliceosomal RNA,TPP,enod40" >> heatmap_infernal_48_rfam_cpcncrnas.csv
 
 ls *RfamClasses*
 B1.RfamClassesCount         GT96-167.RfamClassesCount     KQB08-32953.RfamClassesCount  QA96-1749.RfamClassesCount     ROC20.RfamClassesCount
@@ -72,16 +77,15 @@ GN18.RfamClassesCount       KQB07-24739.RfamClassesCount  QA02-1009.RfamClassesC
 cat *RfamClasses* >> heatmap_infernal_48_rfam_cpcncrnas.csv
 ```
 
-After making these modifications, we obtain a file in the following format:
+After making these modifications, we obtain a file in the following format (csv):
 
 genotype | snoRNA | tRNA | miRNA | intron groups (I and II) | spliceosomal RNA | TPP | enod40
 -- | -- | -- | -- | -- | -- | -- | --
-B1 | 721 | 34 | 164 | 4 | 9 | 1 | 10
-B2 | 813 | 21 | 233 | 9 | 11 | 0 | 4
-Co06022 | 838 | 118 | 327 | 13 | 18 | 0 | 3
-Co8021 | 667 | 107 | 322 | 21 | 34 | 0 | 9
+B1 | 959 | 28 | 180 | 9 | 16 | 1 | 14
+B2 | 885 | 29 | 267 | 9 | 10 | 0 | 8
+Co06022 | 797 | 103 | 308 | 11 | 17 | 0 | 3
+Co8021 | 635 | 101 | 290 | 18 | 29 | 0 | 9
 
+[This file](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/runInfernal/plotGraph/ncRNA_consensus/heatmap_infernal_48_rfam_cpcncrnas.csv) was used as input to plot the heatmap displaying the distribution of ncRNA families identified by Infernal/Rfam:
 
-[This file](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/runInfernal/plotGraph/heatmap_infernal_48_rfam_cpcncrnas.csv) was used as input to plot the heatmap displaying the distribution of ncRNA families identified by Infernal/Rfam:
-
-![infernal_cpclncrnas_families_48_normalized_annotation.png](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/runInfernal/plotGraph/infernal_cpclncrnas_families_48_normalized_annotation.png)
+![infernal_cpclncrnas_families_48_normalized_annotation.png](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/runInfernal/plotGraph/ncRNA_consensus/infernal_cpclncrnas_families_48_normalized_annotation.png)
