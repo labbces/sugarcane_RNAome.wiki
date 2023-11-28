@@ -22,7 +22,7 @@ The following results represent the percentage of sequences classified as lncRNA
 ## Co-expression patterns of lncRNAs
 * [Contrasting genotypes selection](https://github.com/labbces/sugarcane_RNAome/wiki/Contrasting-genotypes-selection)
 * [Calculating the RNA expression for each sample](https://github.com/labbces/sugarcane_RNAome/wiki/Calculating-the-RNA-expression-for-each-sample)
-* [Filtering the RNAs expression matrix of the contrasting genotypes](https://github.com/labbces/sugarcane_RNAome/wiki/Filtering-the-lncRNAs-expression-matrix-of-the-contrasting-genotypes)
+* [Filtering the RNAs expression matrix of the contrasting genotypes](https://github.com/labbces/sugarcane_RNAome/wiki/Filtering-the-RNAs-expression-matrix-of-the-contrasting-genotypes)
 * [Principal Component Analysis of lncRNAs expression in contrasting genotypes](https://github.com/labbces/sugarcane_RNAome/wiki/Principal-Component-Analysis-of-lncRNAs-expression-in-contrasting-genotypes)
 * [Co‐expression analysis of contrasting genotypes in fiber and sugar content](https://github.com/labbces/sugarcane_RNAome/wiki/Co%E2%80%90expression-analysis-of-contrasting-genotypes-in-fiber-and-sugar-content)
 
