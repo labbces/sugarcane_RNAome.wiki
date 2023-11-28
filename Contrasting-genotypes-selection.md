@@ -2,7 +2,7 @@
 
 We selected the following 54 genotypes contrasting in fiber and sugar content to assess co-expression of lncRNAs:
 
-| Paper                | PMID     | Genotype    | SRA Accession                                  |
+| Paper                | PMID     | Genotype    | SRA/ENA Accession                                  |
 |----------------------|----------|-------------|-----------------------------------------------|
 | Hoang et al. 2017   | [28532419](https://pubmed.ncbi.nlm.nih.gov/28532419/) | Q200        | SRR5258946,SRR5258947,SRR5258986,SRR5258987   |
 |                      |          | Q241        | SRR5258948,SRR5258949,SRR5258988,SRR5258989   |
