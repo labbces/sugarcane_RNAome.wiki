@@ -20,9 +20,9 @@ The following results represent the percentage of sequences classified as lncRNA
 ![infernal_cpclncrnas_families_48_normalized_annotation.png](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/runInfernal/plotGraph/ncRNA_consensus/infernal_cpclncrnas_families_48_normalized_annotation.png)
 
 ## Co-expression patterns of lncRNAs
-* [Contrasting genotypes selection]()
-* [Generating the RNA expression matrix for each paper]()
-* [Filtering the lncRNAs expression matrix of the contrasting genotypes]()
-* [Principal Component Analysis of lncRNAs expression in contrasting genotypes]()
+* [Contrasting genotypes selection](https://github.com/labbces/sugarcane_RNAome/wiki/Contrasting-genotypes-selection)
+* [Generating the RNA expression matrix for each paper](https://github.com/labbces/sugarcane_RNAome/wiki/Generating-the-RNA-expression-matrix-for-each-paper)
+* [Filtering the lncRNAs expression matrix of the contrasting genotypes](https://github.com/labbces/sugarcane_RNAome/wiki/Filtering-the-lncRNAs-expression-matrix-of-the-contrasting-genotypes)
+* [Principal Component Analysis of lncRNAs expression in contrasting genotypes](https://github.com/labbces/sugarcane_RNAome/wiki/Principal-Component-Analysis-of-lncRNAs-expression-in-contrasting-genotypes)
 * [Co‐expression analysis of contrasting genotypes in fiber and sugar content](https://github.com/labbces/sugarcane_RNAome/wiki/Co%E2%80%90expression-analysis-of-contrasting-genotypes-in-fiber-and-sugar-content)
 
