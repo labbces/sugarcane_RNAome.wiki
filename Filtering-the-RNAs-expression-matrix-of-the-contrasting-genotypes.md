@@ -134,3 +134,30 @@ dim: 770112 63
 
 That exhibit the following coefficient of variation distribution:
 ![Perlo2022 CV after filters](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/fiberAndSugar/perlo/largeData2/QuantificationMatrix_CoefficientVariation_afterDegradedSamplesAndZerosAndLowCVRemoval.png)
+
+## Applying Variance Stabilizing Transformation (VST) on the counts
+
+When analyzing RNA-seq data, two crucial properties to consider are the presence of extreme values and the mean-variance dependency (heteroscedasticity). The use of logarithmic transformation or variance-stabilizing transformation (VST) is common to address these issues. Log and VST methods help mitigate extreme values in the skewed distribution of RNA-seq data.
+
+Heteroscedasticity is observed in RNA-seq data, where genes with higher average expression exhibit larger observed variances across samples, indicating varying expression levels from sample to sample. This phenomenon is visualized through per-gene standard deviation plotted against the rank of average expression.
+
+The figure below plots the standard deviation of the transformed data, across samples, against the mean, using the raw counts, the shifted logarithm transformation (log2(n + 1)) and the variance stabilizing transformation.
+
+![effects_of_transformations_on_variance.png](https://github.com/labbces/sugarcane_RNAome/blob/main/images/effects_of_transformations_on_variance.png)
+
+We chose to apply the variance-stabilizing transformation to the counts after filtering degraded samples, removing zeros, and filtering for low coefficients of covariance, using the following code:
+
+```R
+# *** Adding a pseudocount (+1) to counts ***
+pseudocount <- 1
+dds_counts <- counts(dds_after_filters)
+dds_counts_pseudo <- dds_counts + pseudocount
+
+# *** Creating a new DESeqDataSet object with adjusted counts ***
+dds_pseudo <- DESeqDataSetFromMatrix(countData = dds_counts_pseudo,
+                                     colData = colData(dds_after_filters),
+                                     design = ~ 1)
+
+# *** Applying VST to DESeqDataSet object ***
+dds_vst <- varianceStabilizingTransformation(dds_pseudo)
+```
