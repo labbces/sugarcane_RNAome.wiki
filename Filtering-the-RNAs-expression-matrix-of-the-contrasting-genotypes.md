@@ -34,7 +34,7 @@ After this process, from the initial matrix of `14,982,054` genes, I retained `3
 
 The pipeline for quantifying transcripts against the pan-transcriptome includes a step to remove sequencing adapters, ribosomal RNA (rRNA) sequences, and filter transcripts for quality (Q>20) before quantification.
 
-As we can observe in the metadata tables, [here](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/fiberAndSugar/hoang/infos_hoang_metadata.tsv) and [here](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/fiberAndSugar/correr/infos_correr_metadata.tsv), some samples exhibit high abundances of rRNA. Consequently, samples from genotypes that had more than 30% of sequences removed during quality control were excluded.
+As we can observe in the metadata tables, [Hoang](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/fiberAndSugar/hoang/infos_hoang_metadata.tsv), [Correr](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/fiberAndSugar/correr/infos_correr_metadata.tsv) and [Perlo](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/fiberAndSugar/perlo/infos_perlo_metadata.tsv), some samples exhibit high abundances of rRNA. Consequently, samples from genotypes that had more than 30% of sequences removed during quality control were excluded.
 
 ```R
 withoutDegradedSamples_ddsColl <- ddsColl[, ddsColl$X..Trimmed <= 30]
@@ -73,6 +73,14 @@ withoutDegradedSamplesAndZeros_ddsColl
 
 class: DESeqDataSet 
 dim: 875463 12 
+```
+
+Pelo2022 dataset (1,467,320 non-coding genes):
+```R
+withoutDegradedSamplesAndZeros_ddsColl
+
+class: DESeqDataSet 
+dim: 1467320 63 
 ```
 
 As a result, we decided to focus only on the most highly expressed genes under the analyzed conditions, that is, those with significant coefficients of variation.
@@ -114,3 +122,15 @@ dim: 685910 12
 
 Which presents the following coefficient of variation distribution:
 ![Correr2020 CV after filters](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/fiberAndSugar/correr/largeData2/QuantificationMatrix_CoefficientVariation_afterDegradedSamplesAndZerosAndLowCVRemoval.png)
+
+The same was done for the Perlo2022 dataset,[using this script](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/fiberAndSugar/perlo/redes_perlo_tximport_calcZeros_VST_plotPCA_CENA.R) resulting in `770,112` non-coding genes:
+
+```R
+dds_after_filters
+
+class: DESeqDataSet 
+dim: 770112 63
+```
+
+That exhibit the following coefficient of variation distribution:
+![Perlo2022 CV after filters](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/fiberAndSugar/perlo/largeData2/QuantificationMatrix_CoefficientVariation_afterDegradedSamplesAndZerosAndLowCVRemoval.png)
