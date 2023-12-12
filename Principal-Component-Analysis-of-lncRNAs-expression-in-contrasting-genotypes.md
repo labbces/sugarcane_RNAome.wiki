@@ -20,3 +20,9 @@ Genotypes seem to cluster based on biomass accumulation capacity into high bioma
 The genotypes appear to cluster in the same way in the PCA published by the authors, [available here](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7526157/bin/12864_2020_7091_MOESM1_ESM.pdf):
 
 ![Correr2020_Supplementary_Material_PCA.png](https://github.com/labbces/sugarcane_RNAome/blob/main/images/Correr2020_PCA.PNG)
+
+## Perlo2022 - PCA Analysis of contrasting genotypes in fiber and sugar content
+
+Aa
+
+![Perlo2022_PCA.png](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/fiberAndSugar/perlo/largeData2/plot_pca_vst_withInternodeType.png)
