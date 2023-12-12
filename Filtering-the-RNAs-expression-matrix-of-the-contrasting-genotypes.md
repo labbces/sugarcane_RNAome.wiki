@@ -145,6 +145,8 @@ The figure below plots the standard deviation of the transformed data, across sa
 
 ![effects_of_transformations_on_variance.png](https://github.com/labbces/sugarcane_RNAome/blob/main/images/effects_of_transformations_on_variance.png)
 
+The shifted logarithm has elevated standard deviation in the lower count range, while for the variance stabilized data the standard deviation is roughly constant along the whole dynamic range.
+
 We chose to apply the variance-stabilizing transformation to the counts after filtering degraded samples, removing zeros, and filtering for low coefficients of covariance, using the following code:
 
 ```R
