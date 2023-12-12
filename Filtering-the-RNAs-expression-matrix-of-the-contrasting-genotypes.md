@@ -123,7 +123,7 @@ dim: 685910 12
 Which presents the following coefficient of variation distribution:
 ![Correr2020 CV after filters](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/fiberAndSugar/correr/largeData2/QuantificationMatrix_CoefficientVariation_afterDegradedSamplesAndZerosAndLowCVRemoval.png)
 
-The same was done for the Perlo2022 dataset,[using this script](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/fiberAndSugar/perlo/redes_perlo_tximport_calcZeros_VST_plotPCA_CENA.R) resulting in `770,112` non-coding genes:
+The same was done for the Perlo2022 dataset, [using this script](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/fiberAndSugar/perlo/redes_perlo_tximport_calcZeros_VST_plotPCA_CENA.R), resulting in `770,112` non-coding genes:
 
 ```R
 dds_after_filters
