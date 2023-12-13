@@ -85,3 +85,6 @@ At the end of the pipeline, we obtain a representation of the group classes as f
 
 ![B1_transcriptome.cpc_ncrnas_stats_histograms.png](https://github.com/labbces/sugarcane_RNAome/blob/main/images/B1_transcriptome.cpc_ncrnas_stats_histograms.png)
 
+## Pan-transcriptome taxonomy
+
+![48_transcriptomes.report.krona.png](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/panTranscriptomeTaxonomy/48_transcriptomes.report.krona.png)
