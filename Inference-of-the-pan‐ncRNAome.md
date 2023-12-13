@@ -73,3 +73,7 @@ At the end of the pipeline, we obtain a representation of the group classes as f
 
 ![pan_ncRNAome.png](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/panRNAome/pan_ncRNAome.png)
 
+## Length distribution and GC content (300bp+).
+
+![B1_transcriptome.cpc_ncrnas_stats_histograms.png](https://github.com/labbces/sugarcane_RNAome/blob/main/images/B1_transcriptome.cpc_ncrnas_stats_histograms.png)
+
