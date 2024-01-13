@@ -14,7 +14,7 @@ This makes the task of calculating the correlation between all these pairs compu
 
 ## Pipeline
 
-I developed the following [pipeline in R](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/fiberAndSugar/hoang/redes_hoang_tximport_calcZeros_VST_plotPCA_CENA.R) to import the quantification matrix using `tximport` and utilized the file with MMSeqs2 groups (generated here: [Clustering sequences by identity](https://github.com/labbces/sugarcane_RNAome/wiki/Clustering-sequences-by-identity)) as `tx2gene` (specifically for non-coding RNAs).
+I developed the following [pipeline in R](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/fiberAndSugar/hoang/redes_hoang_filters_VST_prcomp_CENA.R) to import the quantification matrix using `tximport` and utilized the file with MMSeqs2 groups (generated here: [Clustering sequences by identity](https://github.com/labbces/sugarcane_RNAome/wiki/Clustering-sequences-by-identity)) as `tx2gene` (specifically for non-coding RNAs).
 
 Next, I employed `DESeq2` to create a `DESeqDataSet (DDS) object` using the following function: 
 
@@ -59,81 +59,29 @@ withoutDegradedSamplesAndZeros_ddsColl <- withoutDegradedSamples_ddsColl[keep,]
 
 Due to the size of the dataset we are working with, even after removing genes with low expression (80% or more zeros), we still have a substantial number of genes in the expression matrix:
 
-Hoang2017 dataset (602,346 non-coding genes):
+Hoang2017 dataset (739,534 coding and non-coding genes):
 ```R
 withoutDegradedSamplesAndZeros_ddsColl
 
 class: DESeqDataSet 
-dim: 602346 15 
+dim: 739534 15 
 ```
 
-Correr2020 dataset (875,463 non-coding genes):
+Correr2020 dataset (1,038,938 coding and non-coding genes):
 ```R
 withoutDegradedSamplesAndZeros_ddsColl
 
 class: DESeqDataSet 
-dim: 875463 12 
+dim: 1038938 12 
 ```
 
-Pelo2022 dataset (1,467,320 non-coding genes):
+Pelo2022 dataset (1,382,689 coding and non-coding genes):
 ```R
 withoutDegradedSamplesAndZeros_ddsColl
 
 class: DESeqDataSet 
-dim: 1467320 63 
+dim: 1382689 106 
 ```
-
-As a result, we decided to focus only on the most highly expressed genes under the analyzed conditions, that is, those with significant coefficients of variation.
-
-## Removing genes with "low" Coefficient of Variation (CV)
- 
-Initially, we selected a coefficient of variation above 140% as a threshold for the genes.
-
-```R
-# *** Calculate the Coefficient of Variation (CV) after degraded samples and zeros removal ***
-cv_after_zeros_removal <- apply(counts(withoutDegradedSamplesAndZeros_ddsColl), 1, function(x) sd(x) / mean(x) * 100)
-
-# *** Add the CV as a new row to ddsColl object ***
-rowData(withoutDegradedSamplesAndZeros_ddsColl)$cv <- cv_after_zeros_removal
-
-# *** Remove genes with less than 140% cv ***
-dds_after_filters <- withoutDegradedSamplesAndZeros_ddsColl[rownames(withoutDegradedSamplesAndZeros_ddsColl)[cv_after_zeros_removal >= 140],]
-```
-
-After these filters, I ended up with a filtered matrix containing `506,683` non-coding genes for the Hoang2017 dataset:
-```R
-dds_after_filters
-
-class: DESeqDataSet 
-dim: 506683 15 
-```
-
-This matrix exhibits the following coefficient of variation distribution:
-![Hoang2017 CV after filters](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/fiberAndSugar/hoang/largeData2/QuantificationMatrix_CoefficientVariation_afterDegradedSamplesAndZerosAndLowCVRemoval.png)
-
-Following the same steps for the Correr2020 dataset, [using this script](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/fiberAndSugar/correr/redes_correr_tximport_calcZeros_VST_plotPCA_CENA.R), this process resulted in a filtered matrix with `685,910` non-coding genes:
-
-```R
-dds_after_filters
-
-class: DESeqDataSet 
-dim: 685910 12 
-```
-
-Which presents the following coefficient of variation distribution:
-![Correr2020 CV after filters](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/fiberAndSugar/correr/largeData2/QuantificationMatrix_CoefficientVariation_afterDegradedSamplesAndZerosAndLowCVRemoval.png)
-
-The same was done for the Perlo2022 dataset, [using this script](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/fiberAndSugar/perlo/redes_perlo_tximport_calcZeros_VST_plotPCA_CENA.R), resulting in `770,112` non-coding genes:
-
-```R
-dds_after_filters
-
-class: DESeqDataSet 
-dim: 770112 63
-```
-
-That exhibit the following coefficient of variation distribution:
-![Perlo2022 CV after filters](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/fiberAndSugar/perlo/largeData2/QuantificationMatrix_CoefficientVariation_afterDegradedSamplesAndZerosAndLowCVRemoval.png)
 
 ## Applying Variance Stabilizing Transformation (VST) on the counts
 
@@ -152,14 +100,78 @@ We chose to apply the variance-stabilizing transformation to the counts after fi
 ```R
 # *** Adding a pseudocount (+1) to counts ***
 pseudocount <- 1
-dds_counts <- counts(dds_after_filters)
+dds_counts <- counts(withoutDegradedSamplesAndZeros_ddsColl)
 dds_counts_pseudo <- dds_counts + pseudocount
 
 # *** Creating a new DESeqDataSet object with adjusted counts ***
 dds_pseudo <- DESeqDataSetFromMatrix(countData = dds_counts_pseudo,
-                                     colData = colData(dds_after_filters),
+                                     colData = colData(withoutDegradedSamplesAndZeros_ddsColl),
                                      design = ~ 1)
 
 # *** Applying VST to DESeqDataSet object ***
 dds_vst <- varianceStabilizingTransformation(dds_pseudo)
 ```
+
+After that, we decided to focus only on the most highly expressed genes under the analyzed conditions, that is, those with significant coefficients of variation.
+
+## Removing genes with "low" Coefficient of Variation (CV)
+ 
+Initially, we established a cutoff to include only the top 20% of genes with the highest coefficient of variation.
+
+```R
+# *** Calculate the Coefficient of Variation (CV) after VST transformation ***
+cv_after_vst <- apply(assay(dds_vst), 1, function(x) sd(x) / mean(x))
+
+# *** Add the CV as a new row to ddsColl object ***
+rowData(dds_vst)$cv <- cv_after_vst
+
+ *** 7 - Filter genes by top 20% CV
+
+# *** Sort genes indices based on CV ***
+sorted_genes <- order(rowData(dds_vst)$cv, decreasing = TRUE)
+
+# *** Calculate the index for the top 20% *** 
+top_20_percent_index <- round(length(sorted_genes) * 0.20) #20%
+
+# *** Select the top 20% genes ***
+top_20_percent_genes <- rownames(dds_vst)[sorted_genes[1:top_20_percent_index]]
+
+# *** Filter the ddsColl object to keep only the top 20% genes ***
+ddsColl_top_20_percent <- dds_vst[top_20_percent_genes, ]
+```
+
+After these filters, I ended up with a filtered matrix containing `147,907` coding and non-coding genes for the Hoang2017 dataset:
+```R
+ddsColl_top_20_percent
+
+class: DESeqDataSet 
+dim: 147907 15 
+```
+
+This matrix exhibits the following coefficient of variation distribution:
+![Hoang2017 CV after filters](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/fiberAndSugar/hoang/largeData6_beautiful_top20cv/QuantificationMatrix_CoefficientVariation_top20CV.png)
+
+Following the same steps for the Correr2020 dataset, [using this script](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/fiberAndSugar/correr/redes_correr_filters_VST_prcomp_CENA.R), this process resulted in a filtered matrix with `207,788` non-coding genes:
+
+```R
+ddsColl_top_20_percent
+
+class: DESeqDataSet 
+dim: 207788 12 
+```
+
+Which presents the following coefficient of variation distribution:
+![Correr2020 CV after filters](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/fiberAndSugar/correr/largeData6_beautiful_top20cv/QuantificationMatrix_CoefficientVariation_top20CV.png)
+
+The same was done for the Perlo2022 dataset, [using this script](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/fiberAndSugar/perlo/redes_perlo_filters_VST_prcomp_CENA.R), resulting in `276,538` non-coding genes:
+
+```R
+ddsColl_top_20_percent
+
+class: DESeqDataSet 
+dim: 276538 63
+```
+
+That exhibit the following coefficient of variation distribution:
+![Perlo2022 CV after filters](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/fiberAndSugar/perlo/largeData6_beautiful_top20cv/QuantificationMatrix_CoefficientVariation_top20CV.png)
+
