@@ -1,1 +1,5 @@
-Aa
+## Computing Pearson correlation
+
+In this initial version, I employed the [following script](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/pearsonCorrelation/LSTrAP/pcc.py) to compute the Pearson correlation for all gene pairs within the filtered matrix containing the top 20% of genes with the highest coefficient of variation (CV), as outlined in the [process described here](https://github.com/labbces/sugarcane_RNAome/wiki/Filtering-the-RNAs-expression-matrix-of-the-contrasting-genotypes). On this occasion, only the top 40 correlations were retained for each gene.
+
+After computing the Pearson correlation of gene pairs, we proceeded to identify co-expressed gene modules using the Markov Clustering Algorithm (MCL). In this initial version, I set the inflation parameter (I=2) to obtain an initial co-expression network and thoroughly analyze its characteristics and modules.
