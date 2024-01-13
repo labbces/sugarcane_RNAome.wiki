@@ -25,7 +25,7 @@ The following results represent the percentage of sequences classified as lncRNA
 * [Filtering the RNAs expression matrix of the contrasting genotypes](https://github.com/labbces/sugarcane_RNAome/wiki/Filtering-the-RNAs-expression-matrix-of-the-contrasting-genotypes)
 * [Analyzing RNA expression patterns after filtering](https://github.com/labbces/sugarcane_RNAome/wiki/Analyzing-RNA-expression-patterns-after-filtering)
 * [Principal Component Analysis of lncRNAs expression in contrasting genotypes](https://github.com/labbces/sugarcane_RNAome/wiki/Principal-Component-Analysis-of-lncRNAs-expression-in-contrasting-genotypes)
-* [Computing gene pair relationships with Pearson correlation]()
+* [Computing gene pair relationships with Pearson correlation](https://github.com/labbces/sugarcane_RNAome/wiki/Computing-gene-pair-relationships-with-Pearson-correlation)
 * [Clustering co-expressed modules](https://github.com/labbces/sugarcane_RNAome/wiki/Co%E2%80%90expression-analysis-of-contrasting-genotypes-in-fiber-and-sugar-content)
 
 
