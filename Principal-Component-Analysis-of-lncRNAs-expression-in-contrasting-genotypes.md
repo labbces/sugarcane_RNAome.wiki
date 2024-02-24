@@ -1,6 +1,6 @@
 ## Principal Component Analysis (PCA)
 
-The PCA of the coding and non-coding genes from contrasting genotypes was plotted using the following [pipeline in R](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/fiberAndSugar/hoang/redes_hoang_tximport_calcZeros_VST_plotPCA_CENA.R).
+The PCA of the coding and non-coding genes from contrasting genotypes was plotted using the following [pipeline in R](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/fiberAndSugar/correr/filterFunctionTopCV/filter_VST_function_top20CV.R).
 
 ## Correr2020 - PCA Analysis of contrasting genotypes in fiber and sugar content
 
