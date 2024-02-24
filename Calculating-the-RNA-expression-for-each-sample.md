@@ -2,9 +2,9 @@
 
 I developed a [Snakemake pipeline](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/runSalmon/Snakefile) to automate the process of generating an RNA-Seq expression matrix from raw RNA-Seq datasets. The Snakemake pipeline was executed with [this bash script](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/runSalmon/Snakefile.sh).
 
-This pipeline was executed to generate TPM quantification files (`quant.sf`) for samples from 54 contrasting genotypes in fiber and sugar content (as present in the [three selected papers mentioned previously](https://github.com/labbces/sugarcane_RNAome/wiki/Contrasting-genotypes-selection)). The reference for quantification was the pan-transcriptome of sugarcane clustered with CD-HIT using `-c 1`: `CD-HIT_48_genotypes_transcriptome_salmonInx`.
+This pipeline was executed to generate quantification files (`quant.sf`) for samples from 54 contrasting genotypes in fiber and sugar content (as present in the [three selected papers mentioned previously](https://github.com/labbces/sugarcane_RNAome/wiki/Contrasting-genotypes-selection)). The reference for quantification was the pan-transcriptome of sugarcane clustered with CD-HIT using `-c 1`: `CD-HIT_48_genotypes_transcriptome_salmonInx`.
 
-The following `directed acyclic graph` (DAG) represents the complete automated pipeline using Snakemake to obtain the RNA expression matrix for a genotype (e.g. SP80-3280).
+The following `directed acyclic graph` (DAG) represents the workflow to calculate the RNA expression matrix for each genotype (e.g. SP80-3280).
 
 ![runSalmon_SnakefileDAG](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/runSalmon/runSalmon_SnakefileDAG.svg)
 
