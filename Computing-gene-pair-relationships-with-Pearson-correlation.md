@@ -4,4 +4,4 @@ In this initial version, I employed [this script](https://github.com/labbces/sug
 >Only genes with correlation > 70% were retained.
 
 After computing the Pearson correlation of gene pairs, we proceeded to identify co-expressed gene modules using the Markov Clustering Algorithm (MCL). 
->CLustering was performed with a set of 10 inflation values, as (described here)[https://github.com/labbces/sugarcane_RNAome/wiki/Analyzing-MCL-clusterings-(effects-of-Inflation-value)]
+>CLustering was performed with a set of 10 inflation values, as [described here](https://github.com/labbces/sugarcane_RNAome/wiki/Analyzing-MCL-clusterings-(effects-of-Inflation-value))
