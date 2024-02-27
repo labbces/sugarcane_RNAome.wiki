@@ -13,4 +13,4 @@ The first step of getting putative non-coding sequences from sugarcane transcrip
 ```
 I wrote a [simple python script](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/extractNonCodingSequences/extractCPC2NonCodingSequences.py) to extract only sequences assigned as `noncoding` by CPC2 (just looking into coding_label column).
 
-Of the `16,237,098` initial sequences, CPC2 classified `11,178,089` as non-coding
+Of the `16,268,762` initial sequences, CPC2 classified `11,178,089` as non-coding
