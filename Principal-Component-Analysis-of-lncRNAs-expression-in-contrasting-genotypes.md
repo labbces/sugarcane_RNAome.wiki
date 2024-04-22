@@ -8,9 +8,9 @@ Genotypes are clustered based on biomass accumulation (high biomass and low biom
 
 <p float="left">
 
-  <img src="https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/fiberAndSugar/correr/filterExpressionMatrix/Correr2020_CNC_VST_PCA_withTissues.png" width="500" />
+  <img src="https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/fiberAndSugar/correr/filterExpressionMatrix/Correr2020_CNC_VST_PCA_withTissues.png" width="400" />
 
-  <img src="https://github.com/labbces/sugarcane_RNAome/blob/main/images/Correr2020_PCA.PNG" width="550" />
+  <img src="https://github.com/labbces/sugarcane_RNAome/blob/main/images/Correr2020_PCA.PNG" width="450" />
 
 </p>
 
@@ -24,9 +24,9 @@ The internodes from different collections are separated by the clusters.
 
 <p float="left">
 
-  <img src="https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/fiberAndSugar/perlo/filterExpressionMatrix/Perlo2022_CNC_VST_PCA_withTissues.png" width="500" />
+  <img src="https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/fiberAndSugar/perlo/filterExpressionMatrix/Perlo2022_CNC_VST_PCA_withTissues.png" width="400" />
 
-  <img src="https://github.com/labbces/sugarcane_RNAome/blob/main/images/Perlo2022_PCA.PNG" width="460" />
+  <img src="https://github.com/labbces/sugarcane_RNAome/blob/main/images/Perlo2022_PCA.PNG" width="360" />
 
 </p>
 
@@ -39,9 +39,9 @@ Genotypes do not appear to cluster based on sugar content (left) and tissue type
 
 <p float="left">
 
-  <img src="https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/fiberAndSugar/hoang/filterExpressionMatrix/Hoang2017_CNC_VST_PCA_withTissues.png" width="500" />
+  <img src="https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/fiberAndSugar/hoang/filterExpressionMatrix/Hoang2017_CNC_VST_PCA_withTissues.png" width="400" />
 
-  <img src="https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/fiberAndSugar/hoang/filterExpressionMatrix/Hoang2017_CNC_VST_PCA_withTissues.png" width="500" />
+  <img src="https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/fiberAndSugar/hoang/filterExpressionMatrix/Hoang2017_CNC_VST_PCA_withTissues.png" width="400" />
 
 </p>
 
