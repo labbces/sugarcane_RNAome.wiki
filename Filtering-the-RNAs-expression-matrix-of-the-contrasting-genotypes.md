@@ -6,9 +6,9 @@ Calculating the correlation between pairs of genes is a challenging task when de
 
 $C(n, 2) = \frac{n \cdot (n-1)}{2}$
 
-The expression matrix I am working with has `14,982,054` genes, resulting in `112,230,963,538,431` pairs :dizzy_face:
-
-$C(14,982,054, 2) = \frac{14,982,054 \cdot (14,982,054 -1)}{2} = 112,230,963,538,431$
+The expression matrix I am working with has `3,407,188` genes, resulting in `5,804,463,330,078` pairs :dizzy_face:
+  
+$C(3,407,188, 2) = \frac{3,407,188 \cdot (3,407,188 -1)}{2} = 5,804,463,330,078$
 
 This makes calculating the correlation between all these pairs computationally ~~impossible~~ challenging. Therefore, it was necessary to apply the strategies below to reduce the size of the matrix before calculating the gene correlation.
 
