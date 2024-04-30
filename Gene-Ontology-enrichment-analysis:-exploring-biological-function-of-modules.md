@@ -40,7 +40,7 @@ done
 
 ## Functional enrichment analysis
 
-I've developed a [script to conduct a functional enrichment analysis](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/moduleAnnotation/Correr/CNC/enrichmentGO.R) of each co-expression module. This approach uses the Fisher's exact test, employing the topGO library for each module with co-expressed coding and non-coding genes.
+I've developed a [script to conduct a functional enrichment analysis](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/moduleAnnotation/enrichmentGO.R) of each co-expression module. This approach uses the Fisher's exact test, employing the topGO library for each module with co-expressed coding and non-coding genes.
 
 ## Correr 2020 - Module 16
 ![](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/moduleAnnotation/Correr/CNC/results/module_16_GO_30Terms_Fisher.png)
