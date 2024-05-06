@@ -10,10 +10,10 @@ The correlation of gene expression leads to distinct networks for the 3 datasets
 
 ## Hoang2017
 
-![](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/fiberAndSugar/hoang/MCL/CNC/clusterSizeDistribution.png)
+![](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/fiberAndSugar/hoang/MCL/CNC/CV1.2/clusterSizeDistribution.png)
 >Almost all genes are part of three modules (size ~30k). As inflation increases, the network gradually breaks down.
 
-![](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/fiberAndSugar/hoang/MCL/CNC/clusteringEfficiency.png)
+![](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/fiberAndSugar/hoang/MCL/CNC/CV1.2/clusteringEfficiency.png)
 >All clusterings captures huge edge mass (~70 percent) using only ~6 percent of 'area'.
 
 ## Correr2020
