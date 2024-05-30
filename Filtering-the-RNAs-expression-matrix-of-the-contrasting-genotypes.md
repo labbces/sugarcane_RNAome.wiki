@@ -41,9 +41,9 @@ As we can observe in the metadata tables, [Hoang](https://github.com/labbces/sug
 withoutDegradedSamples_ddsColl <- ddsColl[, ddsColl$X..Trimmed <= 30]
 ```
 
-## Removing rows (genes) with more than 100% zeros (no expression betweenn conditions)
+## Removing rows (genes) 100% zeros (no expression betweenn conditions)
 
-Rows (genes) with more than 100% zeros were removed:
+Rows (genes) with 100% zeros were removed:
 
 ```R
 # *** Calculate the proportion of zeros in each row ***
@@ -52,7 +52,7 @@ zero_prop <- rowSums(assay(withoutDegradedSamples_ddsColl) == 0) / ncol(assay(wi
 # *** Set a threshold for zeros ***
 threshold <- 1
 
-# *** Select rows with less than 80% zeros ***
+# *** Select rows with 100% zeros ***
 keep <- zero_prop < threshold
 withoutDegradedSamplesAndZeros_ddsColl <- withoutDegradedSamples_ddsColl[keep,]
 ```
