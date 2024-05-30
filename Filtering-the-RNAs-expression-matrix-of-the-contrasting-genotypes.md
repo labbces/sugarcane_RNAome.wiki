@@ -80,7 +80,7 @@ Pelo2022 dataset (2,985,198 coding and non-coding genes):
 withoutDegradedSamplesAndZeros_ddsColl
 
 class: DESeqDataSet 
-dim: 2985198 106 
+dim: 2985198 63 
 ```
 
 ## Applying Variance Stabilizing Transformation (VST) on the counts
