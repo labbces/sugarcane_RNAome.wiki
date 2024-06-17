@@ -26,7 +26,7 @@ When this function is plotted on a double logarithmic scale, it appears as a str
 
 ## CDF of degree distribution (log-log) - Network Perlo CV > 0.6
 
-A recommended approach for analyzing the degree distribution is through the Cumulative Distribution Function (CDF), which indicates the probability that a degree is greater than k. The CDF of a power-law function also follows a power-law form.
+A recommended approach for analyzing the degree distribution is through the Cumulative Distribution Function (CDF), which indicates the probability that a degree is greater than k. The CDF of a power-law function also follows a power-law form. The following CDF were calculated [using this script](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/networkMetrics/plotCDFDegreeDistribution.py)
 
 ![](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/fiberAndSugar/perlo/networkMetrics/CV0.6/Perlo2022_counts_filters_VST_CNC_CV_above0.6_mcl_degree_sorted_updated_cdf_degree_distribution.png)
 
