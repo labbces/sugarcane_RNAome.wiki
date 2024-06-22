@@ -14,6 +14,10 @@ The degree distribution was analyzed [using this script](https://github.com/labb
 
 To further investigate the nature of the network, a scale-free network analysis was performed [using this script](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/networkMetrics/plotPowerLawExpoent.py). Scale-free networks are characterized by a power-law degree distribution, where a few nodes (hubs) have many connections, while most nodes have few connections. This property has been observed in many biological networks and is believed to contribute to their robustness and resilience against random failures.
 
+## Degree distribution by panRNAome category - Network Perlo CV > 0.6
+
+![](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/fiberAndSugar/perlo/networkMetrics/CV0.6/Perlo2022_counts_filters_VST_CNC_CV_above0.6_mcl_degree_sorted_updated_degree_distribution_lncRNA_category.png)
+
 ## Degree distribution (log-log) - Network Perlo CV > 0.6
 
 ![](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/fiberAndSugar/perlo/networkMetrics/CV0.6/Perlo2022_counts_filters_VST_CNC_CV_above0.6_mcl_degree_powerLaw_expoent.png)
