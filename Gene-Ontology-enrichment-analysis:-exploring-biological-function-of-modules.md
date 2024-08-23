@@ -40,13 +40,20 @@ done
 
 ## Functional enrichment analysis
 
-I've developed a [script to conduct a functional enrichment analysis](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/moduleAnnotation/enrichmentGO.R) of each co-expression module. This approach uses the Fisher's exact test, employing the topGO library for each module with co-expressed coding and non-coding genes.
+I've developed a [script to conduct a functional enrichment analysis](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/moduleAnnotation/enrichmentGOsignificant.R) of each co-expression module. This approach uses the Fisher's exact test, employing the topGO library for each module with co-expressed coding and non-coding genes.
 
-## Correr 2020 - Module 16
-![](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/moduleAnnotation/Correr/CNC/results/module_16_GO_30Terms_Fisher.png)
+## Exploring the frequency of enriched GO terms in modules with long non-coding genes
 
-This module is enriched with proteins involved in protein regulation and protein transport.
+The frequency of enriched GO terms in modules containing lncRNAs from the three datasets was calculated using [this script](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/moduleStatistics/Perlo/calculateGOFrequency.py), resulting in the following most frequent functions (top 70):
 
->It's important to note that this analysis is conducted only for protein-coding genes that have an assigned GO term.
->
->GO annotation for protein sequences was performed using PANNZER2 (which utilizes the SANSparallel server to search for homologous proteins in the Uniprot database).
+##### Hoang 2017
+
+![](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/moduleStatistics/Hoang/top70GOFrequencies.png)
+
+##### Correr 2020
+
+![](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/moduleStatistics/Correr/top70GOFrequencies.png)
+
+##### Perlo 2022
+
+![](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/moduleStatistics/Perlo/top70GOFrequencies.png)
