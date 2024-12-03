@@ -29,3 +29,5 @@ Of the `8,392,174` input sequences, MMseqs2 generated `3,407,188` clusters.
 ```bash
 cat DB_clust.tsv | cut -f1 | sort -u | wc -l
 ```
+
+![](https://github.com/labbces/sugarcane_RNAome/blob/main/images/figure6.png)
