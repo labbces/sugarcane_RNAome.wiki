@@ -8,4 +8,4 @@ The sequenced fragments from the three Saccharum species were compared against t
 
 From the FPKM values and the FPKM ratios between pairs of species, it is possible to assign a probable origin to each transcript. Thus, each transcript was classified according to the criteria below, which were applied sequentially [by this R script](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/sequenceConservation/quantification/speciesOfOrigin_saveOriginMatrix_FPKM.R).
 
-![sequenceConservation_lncRNA_log10.png](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/sequenceConservation/plot/sequenceConservation_lncRNA_log10.png)
+![](https://github.com/labbces/sugarcane_RNAome/blob/main/images/figure10.png)
