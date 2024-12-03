@@ -29,4 +29,4 @@ Some of the interesting co-expressed modules from the Perlo dataset are presente
 
 ##### Module 1029 - Associated with internode sampling time
 
-![](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/fiberAndSugar/perlo/findGoodModules/traitRelationship/weekRelationship/module_1029_heatmap.png)
+![](https://github.com/labbces/sugarcane_RNAome/blob/main/images/module_1029_heatmap_mod.png)
