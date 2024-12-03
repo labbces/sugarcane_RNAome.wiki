@@ -10,6 +10,11 @@ The following results represent the percentage of sequences classified as lncRNA
 
 ![predicting_lncRNAs_results](https://github.com/labbces/sugarcane_RNAome/blob/main/images/figure3.png)
 
+## Families/classes of lncrnas
+* [Annotation of ncRNAs families](https://github.com/labbces/sugarcane_RNAome/wiki/Annotation-of-ncRNAs-families)
+
+![infernal_cpclncrnas_families_48_normalized_annotation.png](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/runInfernal/panRNAomeRfamFamilies.png)
+
 ## Conserved long non-coding RNAs in the panRNAome
 * [Clustering sequences by identity](https://github.com/labbces/sugarcane_RNAome/wiki/Clustering-sequences-by-identity)
 * [Inference of the pan-ncRNAome](https://github.com/labbces/sugarcane_RNAome/wiki/Inference-of-the-pan%E2%80%90ncRNAome)
@@ -19,12 +24,7 @@ The following results represent the percentage of sequences classified as lncRNA
 ## Sugarcane lncRNAs origin
 * [Estimating lncRNA origin](https://github.com/labbces/sugarcane_RNAome/wiki/Estimating-lncRNA-origin)
 
-![sequenceConservation_lncRNA_log10.png](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/sequenceConservation/plot/sequenceConservation_lncRNA_log10.png)
-
-## Families/classes of lncrnas
-* [Annotation of ncRNAs families](https://github.com/labbces/sugarcane_RNAome/wiki/Annotation-of-ncRNAs-families)
-
-![infernal_cpclncrnas_families_48_normalized_annotation.png](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/runInfernal/panRNAomeRfamFamilies.png)
+![](https://github.com/labbces/sugarcane_RNAome/blob/main/images/figure10.png)
 
 ## Co-expression patterns of lncRNAs
 * [Contrasting genotypes selection](https://github.com/labbces/sugarcane_RNAome/wiki/Contrasting-genotypes-selection)
@@ -37,5 +37,11 @@ The following results represent the percentage of sequences classified as lncRNA
 * [Analyzing Network Metrics](https://github.com/labbces/sugarcane_RNAome/wiki/Analyzing-Network-Metrics)
 * [Analyzing MCL clusterings (effects of Inflation value)](https://github.com/labbces/sugarcane_RNAome/wiki/Analyzing-MCL-clusterings-(effects-of-Inflation-value))
 * [Finding conserved modules of co-expression (complete subgraphs - cliques)](https://github.com/labbces/sugarcane_RNAome/wiki/Finding-conserved-modules-of-co%E2%80%90expression-(complete-subgraphs-%E2%80%90-cliques))
+
+![](https://github.com/labbces/sugarcane_RNAome/blob/main/images/Hoang2017_counts_filters_VST_topCV_mcl_formated_cliques_5000Genes.png)
+
 * [Visualizing co-expressed gene modules in contrasting genotypes](https://github.com/labbces/sugarcane_RNAome/wiki/Visualizing-co%E2%80%90expressed-gene-modules-in-contrasting-genotypes)
+
+![](https://github.com/labbces/sugarcane_RNAome/blob/main/images/module_1029_heatmap_mod.png)
+
 * [Gene Ontology enrichment analysis: exploring biological function of modules](https://github.com/labbces/sugarcane_RNAome/wiki/Gene-Ontology-enrichment-analysis:-exploring-biological-function-of-modules)
