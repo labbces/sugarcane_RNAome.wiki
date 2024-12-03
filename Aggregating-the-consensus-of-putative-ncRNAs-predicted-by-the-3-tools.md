@@ -5,6 +5,8 @@ I have developed this [python script](https://github.com/labbces/sugarcane_RNAom
 
 Due to the large number of sequences, using `list-based operations` would not be efficient for finding the consensus sequences. Therefore, I employed the Python `set()` approach. The script converts the lists of identified ncRNAs from CPC2, PLncPRO, and RNAplonc into `sets()` and then finds the `intersection` of the three sets. While using sets, I maintained the order of identifiers as they appeared in the lists and the sequences of putative ncRNAs identified by CPC2. This preservation was essential for accelerating the extraction of sequences in the subsequent step.
 
+![predicting_lncRNAs_results](https://github.com/labbces/sugarcane_RNAome/blob/main/images/figure3.png)
+
 ## Extracting the consensus sequences of putative ncRNAs
 
 With the list of consensus putative ncRNAs at hand, I further developed [this script](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/extractNonCodingSequences/extractConsensusSequences.py) to extract the consensus sequences from the 11,178,089 sequences identified by CPC2. Again, the script efficiently utilizes Python's `set()` approach to speed up the process of checking membership of consensus identifiers in the fasta file containing 11,178,089 sequences. This script is executed by [submit_extractConsensus.sh](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/extractNonCodingSequences/submit_extractConsensus.sh).
