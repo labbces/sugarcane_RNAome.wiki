@@ -67,24 +67,8 @@ Genotypes | Groups | Class | Sequences
 
 ## Run the script to plot the pan-ncRNAome 
 
-[This script](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/panRNAome/plotPanTranscriptomeGroups.py) generates strip plots of the group classes, with the number of identified groups represented on the Y-axis and the number of genotypes on the X-axis.
+[This script](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/panTrajectory/panRNAome/extractPanTranscriptomeGroups.py) generates strip plots of the group classes, with the number of identified groups represented on the Y-axis and the number of genotypes on the X-axis.
 
 At the end of the pipeline, we obtain a representation of the group classes as follows:
 
-![pan_ncRNAome.png](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/panRNAome/pan_ncRNAome.png)
-
-## Core groups and transcripts
-
-### Groups
-![ncRNA_core_groups.PNG](https://github.com/labbces/sugarcane_RNAome/blob/main/images/ncRNA_core_groups.PNG)
-
-### Transcripts 
-![ncRNA_core_transcripts.PNG](https://github.com/labbces/sugarcane_RNAome/blob/main/images/ncRNA_core_transcripts.PNG) 
-
-## Length distribution and GC content (300bp+).
-
-![B1_transcriptome.cpc_ncrnas_stats_histograms.png](https://github.com/labbces/sugarcane_RNAome/blob/main/images/B1_transcriptome.cpc_ncrnas_stats_histograms.png)
-
-## Pan-transcriptome taxonomy
-
-![48_transcriptomes.report.krona.png](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/panTranscriptomeTaxonomy/48_transcriptomes.report.krona.png)
+![pan_ncRNAome.png](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/panTrajectory/panRNAome/panRNAomeGroupsTrajectory_0.8.png)
