@@ -14,14 +14,16 @@ PPV is an estimate for the reliability of the predicted GO class. It indicates t
 
 $PPV = Good Stuff / (Good Stuff + Bad Stuff)$
 
->"Good Stuff" represents the number of correct or approximately correct predictions with a similar Argot Score.
+>[!NOTE]
+>`Good Stuff` represents the number of correct or approximately correct predictions with a similar `Argot Score`.
 >
->"Bad Stuff" represents the number of clearly incorrect predictions with a similar Argot Score.
+>`Bad Stuff` represents the number of clearly incorrect predictions with a similar `Argot Score`.
 
 Initially, I chose to use PPV > 0.6. With scores above 0.7, the GO universe becomes too small for the pan-transcriptome, and with values below 0.6, the predicted GO classes start to lose confidence. 
 
 I filtered the results from PANNZER2 based on PPV > 0.6 using [this script](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/moduleAnnotation/processGeneOntologyAnnotation.py).
 
+>[!NOTE]
 >The prediction of GO class is performed for proteins; as a result, this script also merges the annotation of all similar proteins into genes within the pan-transcriptome.
 
 ```
