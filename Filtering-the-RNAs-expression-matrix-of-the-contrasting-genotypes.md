@@ -14,8 +14,7 @@ This makes calculating the correlation between all these pairs computationally ~
 
 ## Pipeline
 
-I developed the following [pipeline in R](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/fiberAndSugar/hoang/filterExpressionMatrix/filter_expression_matrix_apply_VST.R) to import the quantification matrix using `tximport` and utilized the file with the pan-transcriptome groups (clustering by similarity of coding RNAs + [clustering by similarity of non-coding RNAs](https://github.com/labbces/sugarcane_RNAome/wiki/Clustering-sequences-by-identity)) as `tx2gene`.
->From now on, these groups will be referred to as genes.
+I developed the following [pipeline in R](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/fiberAndSugar/hoang/filterExpressionMatrix/filter_expression_matrix_apply_VST.R) to import the quantification matrix using `tximport` and used the file with the pan-transcriptome genes (coding genes + [ncRNAs genes](https://github.com/labbces/sugarcane_RNAome/wiki/Clustering-sequences-by-identity)) as `tx2gene`.
 
 Next, I employed `DESeq2` to create a `DESeqDataSet (DDS) object` using the following function: 
 
@@ -35,7 +34,8 @@ After this process, from the initial matrix of `14,982,054` transcripts, I retai
 
 The pipeline for quantifying transcripts against the pan-transcriptome includes a step to remove sequencing adapters, ribosomal RNA (rRNA) sequences, and filter transcripts for quality (Q>20) before quantification.
 
-As we can observe in the metadata tables, [Hoang](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/fiberAndSugar/hoang/infos_hoang_metadata.tsv), [Correr](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/fiberAndSugar/correr/infos_correr_metadata.tsv) and [Perlo](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/fiberAndSugar/perlo/infos_perlo_metadata.tsv), some samples exhibit high abundances of rRNA. Consequently, samples from genotypes that had more than 30% of sequences removed during quality control were excluded.
+>[!NOTE]
+>As we can observe in the metadata tables, [Hoang](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/fiberAndSugar/hoang/infos_hoang_metadata.tsv), [Correr](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/fiberAndSugar/correr/infos_correr_metadata.tsv) and [Perlo](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/fiberAndSugar/perlo/infos_perlo_metadata.tsv), some samples exhibit high abundances of rRNA. Consequently, samples from genotypes that had more than 30% of sequences removed during quality control were excluded.
 
 ```R
 withoutDegradedSamples_ddsColl <- ddsColl[, ddsColl$X..Trimmed <= 30]
@@ -57,7 +57,8 @@ keep <- zero_prop < threshold
 withoutDegradedSamplesAndZeros_ddsColl <- withoutDegradedSamples_ddsColl[keep,]
 ```
 
-Due to the size of the dataset we are working with, even after removing genes with zero expression, we still have a substantial number of genes in the expression matrix:
+>[!NOTE]
+>Due to the size of the dataset we are working with, even after removing genes with zero expression, we still have a substantial number of genes in the expression matrix:
 
 Hoang2017 dataset (1,684,750 coding and non-coding genes):
 ```R
