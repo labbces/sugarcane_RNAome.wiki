@@ -2,7 +2,8 @@
 
 After applying VST [as described here](https://github.com/labbces/sugarcane_RNAome/wiki/Filtering-the-RNAs-expression-matrix-of-the-contrasting-genotypes), we decided to focus only on the most highly expressed genes under the analyzed conditions, that is, those with significant coefficients of variation.
 
-To determine this, we computed the coefficient of variation for each gene, along with its distribution by function (coding and non-coding), [using this Python script](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/analysisCV/HistogramByClassificationAndFunction.py). This resulted in the distributions below for the genes from the Hoang2017, Correr2020, and Perlo2020 datasets, respectively.
+>[!NOTE]
+>To determine this, we computed the coefficient of variation for each gene, along with its distribution by function (coding and non-coding), [using this Python script](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/analysisCV/HistogramByClassificationAndFunction.py). This resulted in the distributions below for the genes from the Hoang2017, Correr2020, and Perlo2020 datasets, respectively.
 
 <p float="left">
   <img src="https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/fiberAndSugar/hoang/analysisCV/Hoang2017_filtered_CV_Function.png" width="350" />
