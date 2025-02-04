@@ -2,7 +2,8 @@ Node degrees (genes) for each network were calculated [using this script](https:
 
 The degree distribution was analyzed [using this script](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/networkMetrics/plotNetworkDegree.py), resulting in the following degree distribution. The degree distribution provides insights into the network's topology and helps identify whether the network follows common patterns such as a normal distribution, power-law distribution, or another type.
 
-> Note: Before plotting the degree distribution, it is necessary to sort the genes by their degree. e.g:
+>[!NOTE]
+>Before plotting the degree distribution, it is necessary to sort the genes by their degree. e.g:
 > ```bash
 > sort -k2,2nr Perlo2022_counts_filters_VST_CNC_CV_above0.6_mcl_degree.tsv > Perlo2022_counts_filters_VST_CNC_CV_above0.6_mcl_degree_sorted.tsv
 > ```
@@ -36,6 +37,7 @@ A recommended approach for analyzing the degree distribution is through the Cumu
 
 The CDF represents the cumulative probability of the degree distribution, starting from 0 and increasing to 1. When plotted on a logarithmic scale, the values are transformed. Since these values range between 0 and 1, on a logarithmic scale they begin at 10^(-1) (which is 0.1) and increase to 10^(0) (which is 1).
 
+>[!NOTE]
 >The reference article shows the complementary CDF P(X>k), which represents the probability that a node's degree is greater than k. 
 >This is a decreasing function because as k increases, fewer nodes have degrees greater than k.
 
