@@ -8,9 +8,10 @@ Infernal utilizes `Rfam's CM database` to search for potential ncRNA family memb
 
 I have developed a [Snakemake pipeline](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/runInfernal/Snakefile) to automate the execution of the annotation of ncRNAs with Infernal/Rfam approach. This pipeline requires the `cmscan` tool from Infernal and both `Rfam.cm` and `Rfam.clanin` models from the Rfam database.
 
-**Note:** The `Z-score` calculated for the putative ncRNA consensus is `12.423724`.
+>[!NOTE]
+>The `Z-score` for the putative ncRNA consensus is `12.423724`.
 ```bash
-#Determine the total database size for the genome you are annotating.
+# determine the total database size for the genome you are annotating.
 
 ../../../Infernal/bin/esl-seqstat putative_ncRNA_consensus.fa
 
@@ -22,18 +23,20 @@ Smallest:            301
 Largest:             16294
 Average length:      740.2
 
-#cmscan Z score:
+# cmscan Z score:
 
 (6.211.862.334*2)/1.000.000 = 12.423724
 ```
 
-**Note:** To speed up the execution of Infernal, I splitted the putative ncRNA consensus input file into 1000 parts before the execution of the `Snakemake pipeline`. This split was performed using [this fasta-splitter](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/runInfernal/fasta-splitter.pl) by the following code:
+>[!NOTE]
+>To speed up the execution of Infernal, I splitted the putative ncRNA consensus input file into 1000 parts before the execution of the `Snakemake pipeline`. This split was performed using [this fasta-splitter](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/runInfernal/fasta-splitter.pl) by the following code:
 
 ```bash
 ./fasta-splitter.pl --n-parts 1000 --out-dir ./../data/ --line-length --nopad putative_ncRNA_consensus.fa
 ```
 
->**Note:** The Snakefile pipeline also requires the following files: [genotypes.csv](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/runInfernal/genotypes.csv) and [parts.csv](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/runInfernal/parts.csv). The `genotypes.csv` file contains the names of the genotypes separated by commas, in this case, `genotype=putative_ncRNA_consensus`, while `parts.csv` contains the quantity of parts into which the genotypes are divided to accelerate the pipeline execution (1-1000). The `parts.csv` can be generated as below:
+>[!NOTE]
+>The Snakefile pipeline also requires the following files: [genotypes.csv](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/runInfernal/genotypes.csv) and [parts.csv](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/runInfernal/parts.csv). The `genotypes.csv` file contains the names of the genotypes separated by commas, in this case, `genotype=putative_ncRNA_consensus`, while `parts.csv` contains the quantity of parts into which the genotypes are divided to accelerate the pipeline execution (1-1000). The `parts.csv` can be generated as below:
 
 ```bash
 echo $(seq -s',' 1 1000) > parts.csv
@@ -49,21 +52,16 @@ I have developed [this Python script](https://github.com/labbces/sugarcane_RNAom
 # concatenate all parts identified by Infernal/Rfam
 for i in `ls -1 *.tblout`; do cat $i >> putative_ncRNA_consensus.complete.cmscan.tblout; done
 
-# removing lower-scoring overlaps from a tblout file
+# removing lower-scoring overlaps from the tblout file, as described here: https://docs.rfam.org/en/latest/genome-annotation.html#removing-lower-scoring-overlaps-from-a-tblout-file
 grep -v "#" putative_ncRNA_consensus.complete.cmscan.tblout | grep -v " = " > putative_ncRNA_consensus.complete.deoverlapped.cmscan.tblout
 
 # extracting results for each genotype
-#OBS: "samples_batch.txt" is a file with the names of all 48 genotypes, one per line
+# OBS: "samples_batch.txt" is a file with the names of all 48 genotypes, one per line
 for i in $(cat samples_batch.txt)`;do grep $i putative_ncRNA_consensus.complete.deoverlapped.cmscan.tblout >> ${i}.complete.deoverlapped.cmscan.tblout; done
-
-# generate the final file to plot the heatmap of ncRNAs --> bash script: extractRfamTypes.sh
-cmscan=`ls -1 results/individualGenotypes/*.complete.deoverlapped.cmscan.tblout | head -n $SGE_TASK_ID | tail -n 1`
-genotype=`basename ${cmscan/.complete.deoverlapped.cmscan.tblout}`
-rfamtypes='rfam-types.txt'
-output=results/individualGenotypes/${genotype}.complete.deoverlapped.cmscan.RfamTypes.tblout
-
-/usr/bin/time -v ./extractRfamTypes.py --rfamtypes $rfamtypes --cmscan $cmscan --output $output
 ```
+
+>[!NOTE]
+>Then generate the final file to plot the heatmap of ncRNAs running this [bash script](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/runInfernal/extractRfamTypes.sh).
 
 After these steps, we obtain a file in the following format:
 
