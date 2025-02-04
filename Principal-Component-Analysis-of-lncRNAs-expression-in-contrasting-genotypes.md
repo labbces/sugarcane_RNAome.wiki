@@ -16,7 +16,8 @@ Genotypes are clustered based on biomass accumulation (high biomass and low biom
 
 The genotypes in the left PCA are clustered in the same way as in the PCA published by the authors (right), [available here](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7526157/bin/12864_2020_7091_MOESM1_ESM.pdf)
 
->**Note**: Only protein-coding RNAs were quantified and analyzed in the authors' PCA, whereas in the present study, I am analyzing the entire composition of RNAs (non-coding and coding). The percentage explained by components 1 and 2 for the PCA of the entire set of RNAs is low compared to the PCA of coding RNAs, one explanation for this could be the high variability of non-coding RNAs not specific to the conditions presented
+>[!NOTE]
+>Only protein-coding RNAs were quantified and analyzed in the authors' PCA, whereas in the present study, I am analyzing the entire composition of RNAs (non-coding and coding). The percentage explained by components 1 and 2 for the PCA of the entire set of RNAs is low compared to the PCA of coding RNAs, one explanation for this could be the high variability of non-coding RNAs not specific to the conditions presented
 
 ## Perlo2022 - PCA Analysis of contrasting genotypes in fiber and sugar content
 
@@ -31,7 +32,9 @@ The internodes from different collections are separated by the clusters.
 </p>
 
 The clusters appear similar to the PCA clustering published by the authors (right), [available here](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9110458/figure/Fig1/)
->**Note**: We observed an overlap in the two PCAs for internodes 8 from collections 1 and 2, and internodes Ex-5.
+
+>[!NOTE]
+>We observed an overlap in the two PCAs for internodes 8 from collections 1 and 2, and internodes Ex-5.
 
 ## Hoang2017 - PCA Analysis of contrasting genotypes in fiber and sugar content
 
