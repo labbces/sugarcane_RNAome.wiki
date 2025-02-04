@@ -6,4 +6,5 @@ The expression patterns of the four quartiles in the expression matrix, generate
 
 ![](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/fiberAndSugar/correr/top20CV/gene_pairs_quartil_2.png)
 
+>[!NOTE]
 >It is noteworthy that the expression patterns of these gene pairs are sometimes opposite. Furthermore, the filtering process appears to be effective in selecting genes with high expression values, as evidenced by the increase of expression level in the fourth quartile.
