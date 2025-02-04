@@ -1,6 +1,7 @@
 An interesting way to visualize the expression of coding and non-coding RNAs is by plotting the heatmap of co-expressed gene modules or clusters. I developed these two R scripts to [plot the heatmap of all co-expressed modules](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/moduleHeatmap/Correr/CNC/make_Correr_heatmaps_for_all_modules.R) and to [plot a single heatmap showing the average expression of all modules](https://github.com/labbces/sugarcane_RNAome/blob/main/scripts/coExpression/moduleHeatmap/Correr/CNC/make_Correr_heatmaps_for_modules.R).
- 
-The co-expression heatmaps of gene modules from the Hoang2017, Correr2020, and Perlo2022 datasets generated in this study were plotted, resulting in 134, 34, and 6590 modules, respectively. Due to the large number of modules, several approaches were tested to identify modules with interesting expression patterns, which are detailed below.
+
+>[!NOTE]
+>The co-expression heatmaps of gene modules from the Hoang2017, Correr2020, and Perlo2022 datasets generated in this study were plotted, resulting in 134, 34, and 6590 modules, respectively. Due to the large number of modules, several approaches were tested to identify modules with interesting expression patterns, which are detailed below.
 
 ## Identifying co-expressed genes in relevant modules
 
@@ -23,6 +24,8 @@ filtered_interaction <- mutate(interaction_table, adjusted = p.adjust(interactio
 The Perlo2022 dataset resulted in 2, 1, and 13 co-expressed modules associated with genotypes, internode part, and sampling time, respectively.
 
 The Hoang2017 and Correr2020 datasets did not show modules significantly associated with the experimental conditions. 
+
+>[!NOTE]
 >A likely explanation for this is that non-coding RNAs exhibit highly variable expression. Additionally, during matrix filtering by gene expression coefficient of variation, only genes with high expression levels were selected for co-expression analysis, which may have resulted in the loss of expression clustering with the experimental conditions. Nevertheless, it was still possible to identify modules with both coding and non-coding genes showing strong correlated expression, making them candidates for functional exploration.
 
 Some of the interesting co-expressed modules from the Perlo dataset are presented below:
