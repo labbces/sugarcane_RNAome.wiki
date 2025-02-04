@@ -1,4 +1,4 @@
-Modern sugarcane hybrids are interspecific hybrids resulting from a series of crosses involving various species of the Saccharum complex. To gain an idea of the origin, i.e., the species of the Saccharum complex used in the breeding program, of the identified lncRNAs, genomic reads from the species S. barberi, S. officinarum, and S. spontaneum were downloaded from the SRA and used to assign this probable origin. 
+Modern sugarcane hybrids are interspecific hybrids resulting from a series of crosses involving various species of the Saccharum complex. To gain an idea of the origin - i.e., the species of the Saccharum complex used in the breeding program - of the identified lncRNAs, genomic reads from the species S. barberi, S. officinarum, and S. spontaneum were downloaded from the SRA and used to assign this probable origin. 
 
 >[!NOTE]
 >For S. barberi, paired reads from `991,287,643` fragments from the `SRR12929232`, `SRR12929240`, and `SRR12929242` accessions were downloaded. 
