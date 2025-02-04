@@ -32,8 +32,6 @@ To extract genes from the conserved clusters, I developed [this script](https://
 >[!NOTE]
 >This result also includes information about the gene's relationship within the module
 >
->e.g., intersection, if the gene is part of the intersection of the modules (the gene is present in all cliques with overlap > 0.7), or;
->
->disjoint if the gene is not present in the intersection of the modules. 
+>e.g., `intersection`, if the gene is part of the intersection of the modules (the gene is present in all cliques with overlap > 0.7), or `disjoint` if the gene is not present in the intersection of the modules. 
 
 These conserved co-expressed gene modules are used in subsequent steps for [module expression visualization](https://github.com/labbces/sugarcane_RNAome/wiki/Visualizing-co%E2%80%90expressed-gene-modules-in-contrasting-genotypes) and [annotation of module functions](https://github.com/labbces/sugarcane_RNAome/wiki/Gene-Ontology-enrichment-analysis:-exploring-biological-function-of-modules).
